@@ -1,39 +1,49 @@
-#!/bin/bash
-if [ "$USER" = "rgilland" ]; then
-	sudo rm -R ~/.venv/base
-	python -m venv ~/.venv/base
-	source ~/.venv/base/bin/activate
-	python -m pip install pip --upgrade
-	python -m pip install --upgrade --no-cache-dir \
-		black \
-		autograd \
-		cython \
-		datetime \
-		duckdb \
-		fastexcel \
-		geopandas \
-		grequests \
-		ipykernel \
-		ipython \
-		jellyfish \
-		jupyter \
-		linearmodels \
-		lxml \
-		mapclassify \
-		matplotlib \
-		maturin \
-		numpy \
-		openpyxl \
-		pandas \
-		pillow \
-		polars \
-		pyarrow \
-		pypdf \
-		pytesseract \
-		requests \
-		scikit-learn \
-		scipy \
-		selenium \
-		statsmodels \
-		xlsxwriter
-fi
+#!/usr/bin/env fish
+set -l CURRENT_DIR $PWD
+
+sudo rm -R ~/.venv/base
+
+uv venv ~/.venv/base
+source ~/.venv/base/bin/activate.fish
+cd ~/.venv/base
+uv add --active \
+	black \
+	boto3 \
+	autograd \
+	cython \
+	datetime \
+	duckdb \
+	fastexcel \
+	geopandas \
+	grequests \
+	ipykernel \
+	ipython \
+	jellyfish \
+	jupyter \
+	kaleido \
+	linearmodels \
+	lxml \
+	mapclassify \
+	matplotlib \
+	maturin \
+	numpy \
+	openpyxl \
+	pandas \
+	pillow \
+	plotly \
+	polars \
+	pyarrow \
+	pypdf \
+	pytesseract \
+	quackosm \
+	requests \
+	salib \
+	scikit-learn \
+	scipy \
+	selenium \
+	splink \
+	statsmodels \
+	unidecode \
+	xlsxwriter
+
+cd $CURRENT_DIR
