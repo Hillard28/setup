@@ -1,0 +1,36 @@
+# Installed on every machine. Whitespace-separated; `#` starts a comment.
+
+# Setup tooling
+rsync uv github-cli
+
+# Fonts
+adwaita-fonts
+# ttf-nerd-fonts-symbols-common ttf-nerd-fonts-symbols ttf-nerd-fonts-symbols-mono
+
+# ZRAM (configured in 10-system.fish)
+zram-generator
+
+# Development
+base-devel clang llvm just cmake ninja meson python-tqdm openssl zlib xz tk
+python-gpgme
+
+# Stata requirements
+# gtk2 ncurses5-compat-libs
+
+# TeX Live
+texlive-latexrecommended texlive-latexextra texlive-fontsrecommended texlive-fontsextra
+texlive-fontutils texlive-formatsextra texlive-xetex texlive-binextra texlive-pictures
+texlive-mathscience texlive-bibtexextra perl-yaml-tiny perl-file-homedir
+
+# Workspace
+dropbox slack-desktop libreoffice-fresh
+# onlyoffice-bin
+
+# Media
+spotify inkscape
+
+# IDE
+visual-studio-code-bin
+
+# OCR
+leptonica tesseract tesseract-data-osd tesseract-data-eng

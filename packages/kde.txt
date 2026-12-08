@@ -1,0 +1,1 @@
+# Installed only when KDE Plasma is the desktop.

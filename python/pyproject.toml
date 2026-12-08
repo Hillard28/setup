@@ -1,0 +1,47 @@
+[project]
+name = "base"
+version = "0.1.0"
+requires-python = ">=3.13"
+dependencies = [
+    "autograd>=1.9.1",
+    "black>=26.10.1",
+    "boto3>=1.43.111",
+    "cython>=3.3.0",
+    "duckdb>=1.5.6",
+    "fastexcel>=0.21.0",
+    "geopandas>=1.2.0",
+    "grequests>=0.7.0",
+    "ipykernel>=7.4.0",
+    "ipython>=9.17.1",
+    "jellyfish>=1.2.1",
+    "jupyter>=1.1.1",
+    "kaleido>=1.5.2",
+    "linearmodels>=7.0",
+    "lxml>=6.1.3",
+    "mapclassify>=2.11.0",
+    "matplotlib>=3.11.2",
+    "maturin>=1.15.0",
+    "numpy>=2.5.4",
+    "openpyxl>=3.1.5",
+    "pandas>=3.0.6",
+    "pillow>=12.3.0",
+    "plotly>=7.2.0",
+    "polars>=2.0.0",
+    "pyarrow>=26.0.0",
+    "pypdf>=6.20.1",
+    "pytesseract>=0.3.13",
+    "quackosm>=0.19.0",
+    "requests>=2.34.2",
+    "salib>=1.6.0",
+    "scikit-learn>=1.9.1",
+    "scipy>=1.18.1",
+    "selenium>=4.51.0",
+    "splink>=5.0.0",
+    "statsmodels>=0.15.0",
+    "unidecode>=1.4.0",
+    "xlsxwriter>=3.2.9",
+]
+
+# An environment, not an installable package
+[tool.uv]
+package = false

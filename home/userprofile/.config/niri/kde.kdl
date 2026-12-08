@@ -1,0 +1,11 @@
+// KDE Plasma apps and services for niri; included from config.kdl via desktop.kdl.
+
+spawn-sh-at-startup "kbuildsycoca6 --noincremental"
+//spawn-at-startup "kded6"
+//spawn-at-startup "/usr/lib/polkit-kde-authentication-agent-1"
+spawn-at-startup "/usr/lib/pam_kwallet_init"
+
+binds {
+    Mod+T hotkey-overlay-title="Open a Terminal: konsole" { spawn "konsole"; }
+    Mod+F hotkey-overlay-title="Open a File Manager: dolphin" { spawn "dolphin"; }
+}

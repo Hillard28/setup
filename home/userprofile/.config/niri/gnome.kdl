@@ -1,0 +1,7 @@
+// GNOME apps for niri; included from config.kdl via desktop.kdl.
+// Also used outside KDE and GNOME.
+
+binds {
+    Mod+T hotkey-overlay-title="Open a Terminal: Console" { spawn "kgx"; }
+    Mod+F hotkey-overlay-title="Open a File Manager: Files" { spawn "nautilus"; }
+}

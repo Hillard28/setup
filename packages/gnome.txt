@@ -1,0 +1,16 @@
+# Installed only when GNOME is the desktop.
+
+# Missing GNOME packages
+gnome papers
+
+# GTK3 Adwaita theme
+adw-gtk-theme
+
+# GNOME VFS
+gvfs gvfs-afc gvfs-dnssd gvfs-goa gvfs-google gvfs-gphoto2 gvfs-mtp gvfs-nfs gvfs-onedrive gvfs-smb gvfs-wsdd
+
+# Workspace
+libappindicator nautilus-dropbox
+
+# Configuration
+extension-manager gnome-tweaks dconf-editor

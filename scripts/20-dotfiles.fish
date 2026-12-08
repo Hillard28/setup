@@ -1,0 +1,39 @@
+#!/usr/bin/env fish
+# Copy home/userprofile into ~, overwriting files that already exist there.
+source (status dirname)/lib.fish; or exit 1
+
+set -l excludes
+if test $de != kde
+    # KDE-specific. Without the portal override, niri's packaged
+    # defaults (gnome;gtk, gnome-keyring) apply.
+    set excludes \
+        --exclude=/.config/systemd/user/niri.service.d/kde-env.conf \
+        --exclude=/.config/xdg-desktop-portal/ \
+        --exclude=/.local/share/color-schemes/ \
+        --exclude=/.local/share/plasma/
+end
+
+rsync -a $excludes $repo/home/userprofile/ ~/; or exit 1
+systemctl --user daemon-reload
+
+# niri's desktop-specific config: KDE apps on KDE, GNOME apps everywhere else
+set -l niri_desktop gnome
+test $de = kde; and set niri_desktop kde
+ln -sfn $niri_desktop.kdl ~/.config/niri/desktop.kdl
+if set -q NIRI_SOCKET
+    niri msg action load-config-file
+end
+
+# Point absolute home paths in these copies at this user's home
+set -l home_paths \
+    ~/.config/noctalia/config.toml \
+    ~/".local/share/plasma/look-and-feel/Infinity Dark/contents/layouts/org.kde.plasma.desktop-layout.js"
+for f in $home_paths
+    if test -f $f
+        sed -i -E "s|/home/[^/\"]+/|$HOME/|g" $f
+    end
+end
+
+if test $de != kde
+    gtk-update-icon-cache --force ~/.local/share/icons/infinity
+end
