@@ -34,6 +34,8 @@ for f in $home_paths
     end
 end
 
-if test $de != kde
-    gtk-update-icon-cache --force ~/.local/share/icons/infinity
+# Rebuild GTK icon caches: git checkouts leave the committed caches looking
+# older than their folders, so GTK would ignore them
+for theme in ~/.local/share/icons/infinity*/
+    gtk-update-icon-cache --force --quiet $theme
 end

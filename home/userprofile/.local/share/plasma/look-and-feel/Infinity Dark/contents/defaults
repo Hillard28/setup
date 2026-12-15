@@ -5,7 +5,7 @@ cursorTheme=breeze_cursors
 ColorScheme=InfinityDark
 
 [kdeglobals][Icons]
-Theme=infinity-kde
+Theme=infinity
 
 [kdeglobals][KDE]
 widgetStyle=Breeze
