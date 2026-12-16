@@ -11,4 +11,8 @@ if [[ $(getent passwd "$USER" | cut -d: -f7) != /usr/bin/fish ]]; then
     chsh -s /usr/bin/fish
 fi
 
-fish -c 'set -U fish_greeting; fish_add_path ~/.local/bin'
+# fish_add_path returns 1 when it adds nothing (folder missing or already
+# added), which would stop this script under `set -e`. -U: save it even when
+# a package (e.g. rocm-core) has made fish_user_paths a global.
+mkdir -p ~/.local/bin
+fish -c 'set -U fish_greeting; fish_add_path -U ~/.local/bin; true'

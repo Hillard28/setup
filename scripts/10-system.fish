@@ -45,7 +45,7 @@ end
 if not test -x ~/.juliaup/bin/juliaup
     curl -fsSL https://install.julialang.org | sh -s -- --yes; or exit 1
 end
-fish_add_path ~/.cargo/bin ~/.juliaup/bin
+fish_add_path -U ~/.cargo/bin ~/.juliaup/bin
 
 # Git identity
 git config --global user.email "ryangilland@gmail.com"
