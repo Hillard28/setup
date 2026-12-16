@@ -1,1 +1,4 @@
 # Installed only when KDE Plasma is the desktop.
+
+# Secret Service provider, replacing KWallet's (configured in 25-secrets.fish)
+oo7

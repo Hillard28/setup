@@ -8,6 +8,7 @@ if test $de != kde
     # defaults (gnome;gtk, gnome-keyring) apply.
     set excludes \
         --exclude=/.config/systemd/user/niri.service.d/kde-env.conf \
+        --exclude=/.config/systemd/user/oo7-daemon.service.d/ \
         --exclude=/.config/xdg-desktop-portal/ \
         --exclude=/.local/share/color-schemes/ \
         --exclude=/.local/share/plasma/
