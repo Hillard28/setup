@@ -13,7 +13,7 @@ Steps, in order. Each can also be run on its own: `bash scripts/00-fish.sh`, the
 | Step | Does |
 | --- | --- |
 | `scripts/00-fish.sh` | Updates the system, installs fish, sets it as the login shell |
-| `scripts/10-system.fish` | Installs `packages/common.txt` + `packages/<desktop>.txt` if present, ZRAM, Rust/Julia, git identity |
+| `scripts/10-system.fish` | Installs `packages/common.txt` + `packages/<desktop>.txt` if present, memory settings (ZRAM, zswap off, systemd-oomd), Rust/Julia, git identity |
 | `scripts/20-dotfiles.fish` | Copies `home/userprofile/` into `~` (KDE-only files skipped outside KDE), links niri's `desktop.kdl` to `kde.kdl` or `gnome.kdl`, points hardcoded home paths at the current user |
 | `scripts/25-secrets.fish` | KDE only: makes oo7 the Secret Service provider in place of KWallet, unlocked by the login password through the display manager's PAM file. Takes effect at next login |
 | `scripts/30-niri.fish` | Installs niri and noctalia v5 |
