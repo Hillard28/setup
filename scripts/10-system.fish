@@ -50,5 +50,6 @@ fish_add_path -U ~/.cargo/bin ~/.juliaup/bin
 # Git identity
 git config --global user.email "ryangilland@gmail.com"
 git config --global user.name "Ryan Gilland"
+git config --global init.defaultBranch main
 
 mkdir -p ~/.venv ~/.tmp

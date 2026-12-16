@@ -1,6 +1,6 @@
 #!/usr/bin/env fish
 # KDE: make oo7 the Secret Service provider in place of KWallet.
-# Takes effect at next login. Existing KWallet wallets migrate on first unlock.
+# Takes effect at next boot. Existing KWallet wallets migrate on first unlock.
 source (status dirname)/lib.fish; or exit 1
 
 test $de = kde; or exit 0
@@ -64,3 +64,7 @@ kwriteconfig6 --file kwalletrc --group org.freedesktop.secrets --key apiEnabled 
 systemctl --user enable oo7-daemon.service; or exit 1
 
 add_pam_oo7; or exit 1
+
+# A quick log out and back in keeps the user service manager running, so
+# oo7-daemon wouldn't start, leaving no Secret Service at all until a reboot
+echo "oo7 replaces KWallet's Secret Service after a reboot (not just logging out)."
