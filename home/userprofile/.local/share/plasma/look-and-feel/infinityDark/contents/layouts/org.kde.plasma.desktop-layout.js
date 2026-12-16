@@ -27,6 +27,8 @@ var layout = {
             ],
             "config": {
                 "/": {
+                    "ItemGeometries-1920x1200": "",
+                    "ItemGeometriesHorizontal": "",
                     "formfactor": "0",
                     "immutability": "1",
                     "lastScreen": "1",
@@ -114,6 +116,8 @@ var layout = {
                     "wallpaperplugin": "org.kde.image"
                 }
             },
+            "floating": false,
+            "floatingApplets": true,
             "height": 1.875,
             "hiding": "normal",
             "lengthMode": "fill",
@@ -152,7 +156,7 @@ var layout = {
                             "DialogWidth": "810"
                         },
                         "/General": {
-                            "launchers": "applications:org.kde.konsole.desktop,applications:org.kde.dolphin.desktop,preferred://browser,applications:code.desktop,applications:org.kde.kate.desktop,applications:spotify.desktop,applications:org.kde.spectacle.desktop,applications:systemsettings.desktop,applications:org.kde.plasma-systemmonitor.desktop"
+                            "launchers": "applications:org.kde.konsole.desktop,applications:org.kde.dolphin.desktop,preferred://browser,applications:com.microsoft.VSCode.desktop,applications:org.kde.kate.desktop,applications:spotify.desktop,applications:org.kde.spectacle.desktop,applications:systemsettings.desktop,applications:org.kde.plasma-systemmonitor.desktop"
                         }
                     },
                     "plugin": "org.kde.plasma.icontasks"
@@ -166,6 +170,8 @@ var layout = {
                     "wallpaperplugin": "org.kde.image"
                 }
             },
+            "floating": true,
+            "floatingApplets": false,
             "height": 3.5,
             "hiding": "dodgewindows",
             "lengthMode": "fit",

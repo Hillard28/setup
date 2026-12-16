@@ -28,7 +28,7 @@ end
 # Point absolute home paths in these copies at this user's home
 set -l home_paths \
     ~/.config/noctalia/config.toml \
-    ~/".local/share/plasma/look-and-feel/Infinity Dark/contents/layouts/org.kde.plasma.desktop-layout.js"
+    ~/.local/share/plasma/look-and-feel/infinityDark/contents/layouts/org.kde.plasma.desktop-layout.js
 for f in $home_paths
     if test -f $f
         sed -i -E "s|/home/[^/\"]+/|$HOME/|g" $f
