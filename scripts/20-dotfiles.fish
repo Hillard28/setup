@@ -35,6 +35,22 @@ for f in $home_paths
     end
 end
 
+# Apply the global theme, which needs a running Plasma session. Skipped when
+# it's already active, so re-runs keep any look changes made since.
+if test $de = kde
+    if test "$XDG_CURRENT_DESKTOP" = KDE; and pgrep -u $USER -x plasmashell >/dev/null
+        if test "$(kreadconfig6 --file kdeglobals --group KDE --key LookAndFeelPackage)" != infinityDark
+            plasma-apply-lookandfeel -a infinityDark
+        end
+        # Applying the theme leaves the icon theme only in ~/.config/kdedefaults,
+        # which the login screen's settings sync doesn't copy
+        kwriteconfig6 --notify --file kdeglobals --group Icons --key Theme infinity
+    else
+        echo "Not in a Plasma session: log into Plasma and apply the infinityDark global theme,"
+        echo "then run: kwriteconfig6 --notify --file kdeglobals --group Icons --key Theme infinity"
+    end
+end
+
 # Rebuild GTK icon caches: git checkouts leave the committed caches looking
 # older than their folders, so GTK would ignore them
 for theme in ~/.local/share/icons/infinity*/

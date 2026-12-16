@@ -14,7 +14,7 @@ Steps, in order. Each can also be run on its own: `bash scripts/00-fish.sh`, the
 | --- | --- |
 | `scripts/00-fish.sh` | Updates the system, installs fish, sets it as the login shell |
 | `scripts/10-system.fish` | Installs `packages/common.txt` + `packages/<desktop>.txt` if present, memory settings (ZRAM, zswap off, systemd-oomd), Rust/Julia, git identity |
-| `scripts/20-dotfiles.fish` | Copies `home/userprofile/` into `~` (KDE-only files skipped outside KDE), links niri's `desktop.kdl` to `kde.kdl` or `gnome.kdl`, points hardcoded home paths at the current user, and on KDE copies the icon themes to `/usr/local/share/icons` for the login screen |
+| `scripts/20-dotfiles.fish` | Copies `home/userprofile/` into `~` (KDE-only files skipped outside KDE), links niri's `desktop.kdl` to `kde.kdl` or `gnome.kdl`, points hardcoded home paths at the current user, and on KDE copies the icon themes to `/usr/local/share/icons` for the login screen and, when run inside Plasma, applies the `infinityDark` global theme |
 | `scripts/25-secrets.fish` | KDE only: makes oo7 the Secret Service provider in place of KWallet, unlocked by the login password through the display manager's PAM file. Takes effect after a reboot |
 | `scripts/30-niri.fish` | Installs niri and noctalia v5 |
 | `scripts/40-python.fish` | Upgrades `~/.venv/base` to the latest versions of `python/pyproject.toml`'s packages |
