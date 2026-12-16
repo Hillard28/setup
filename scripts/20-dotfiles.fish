@@ -40,3 +40,13 @@ end
 for theme in ~/.local/share/icons/infinity*/
     gtk-update-icon-cache --force --quiet $theme
 end
+
+# The Plasma login screen runs as its own user and can't see ~/.local/share,
+# so it needs a system-wide copy of the icon themes
+if test $de = kde
+    for theme in $repo/home/userprofile/.local/share/icons/infinity*/
+        set -l dest /usr/local/share/icons/(path basename $theme)
+        sudo rsync -a --delete --chown=root:root $theme $dest/; or exit 1
+        sudo gtk-update-icon-cache --force --quiet $dest
+    end
+end
