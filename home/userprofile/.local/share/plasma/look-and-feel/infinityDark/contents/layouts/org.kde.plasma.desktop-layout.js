@@ -59,8 +59,7 @@ var layout = {
                         },
                         "/General": {
                             "currentDesktopSelected": "ShowDesktop",
-                            "showWindowIcons": "true",
-                            "showWindowOutlines": "false"
+                            "showWindowIcons": "true"
                         }
                     },
                     "plugin": "org.kde.plasma.pager"
