@@ -59,7 +59,8 @@ var layout = {
                         },
                         "/General": {
                             "currentDesktopSelected": "ShowDesktop",
-                            "showWindowIcons": "true"
+                            "showWindowIcons": "true",
+                            "showWindowOutlines": "false"
                         }
                     },
                     "plugin": "org.kde.plasma.pager"
@@ -118,7 +119,7 @@ var layout = {
             },
             "floating": false,
             "floatingApplets": true,
-            "height": 1.875,
+            "height": 1.5,
             "hiding": "normal",
             "lengthMode": "fill",
             "location": "top",
