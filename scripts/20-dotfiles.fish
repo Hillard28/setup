@@ -40,7 +40,12 @@ end
 if test $de = kde
     if test "$XDG_CURRENT_DESKTOP" = KDE; and pgrep -u $USER -x plasmashell >/dev/null
         if test "$(kreadconfig6 --file kdeglobals --group KDE --key LookAndFeelPackage)" != infinityDark
-            plasma-apply-lookandfeel -a infinityDark
+            # --resetLayout: also the theme's desktop and panel layout (replaces
+            # the current one, so only on this first apply)
+            plasma-apply-lookandfeel --resetLayout -a infinityDark
+            # Set the color scheme explicitly: it replaces any colors written
+            # straight into kdeglobals (e.g. by noctalia's KDE template)
+            plasma-apply-colorscheme infinityDark
         end
         # Applying the theme leaves the icon theme only in ~/.config/kdedefaults,
         # which the login screen's settings sync doesn't copy
@@ -60,6 +65,7 @@ end
 # The Plasma login screen runs as its own user and can't see ~/.local/share,
 # so it needs a system-wide copy of the icon themes
 if test $de = kde
+    sudo mkdir -p /usr/local/share/icons; or exit 1
     for theme in $repo/home/userprofile/.local/share/icons/infinity*/
         set -l dest /usr/local/share/icons/(path basename $theme)
         sudo rsync -a --delete --chown=root:root $theme $dest/; or exit 1
