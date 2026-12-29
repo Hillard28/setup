@@ -32,6 +32,7 @@ dependencies = [
     "pytesseract>=0.3.13",
     "quackosm>=0.19.0",
     "requests>=2.34.2",
+    "ruff>=0.17.8",
     "salib>=1.6.0",
     "scikit-learn>=1.9.1",
     "scipy>=1.18.1",
