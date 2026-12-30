@@ -448,10 +448,28 @@ binds {
     // Open/close the Overview: a zoomed-out view of workspaces and windows.
     // You can also move the mouse into the top-left hot corner,
     // or do a four-finger swipe up on a touchpad.
-    Mod+O repeat=false { toggle-overview; }
+    //
+    // This is a release bind.
+    // Press and release Mod by itself to trigger it.
+    Mod {
+        release { toggle-overview; }
+    }
 
+    // You can also bind both press and release actions like so.
+    // If the press action fires, the release action
+    // is also guaranteed to fire.
+    // This is useful for binds like push-to-talk.
+    // Control_R {
+    //     press   { spawn "notify-send" "Enable push-to-talk!"; }
+    //     release { spawn "notify-send" "Disable push-to-talk!"; }
+    // }
+
+    // Next, we've got our standard set of binds to close, focus, and move windows.
     Mod+Q repeat=false { close-window; }
+    Alt+F4 repeat=false { close-window; }
 
+    // Window columns are an important "building block" in niri,
+    // and many binds operate on columns rather than individual windows.
     Mod+Left  { focus-column-left; }
     Mod+Down  { focus-window-down; }
     Mod+Up    { focus-window-up; }
@@ -504,10 +522,6 @@ binds {
     // Mod+Shift+Ctrl+Left  { move-window-to-monitor-left; }
     // ...
 
-    // And you can also move a whole workspace to another monitor:
-    // Mod+Shift+Ctrl+Left  { move-workspace-to-monitor-left; }
-    // ...
-
     Mod+Page_Down      { focus-workspace-down; }
     Mod+Page_Up        { focus-workspace-up; }
     Mod+U              { focus-workspace-down; }
@@ -521,10 +535,29 @@ binds {
     // Mod+Ctrl+Page_Down { move-window-to-workspace-down; }
     // ...
 
+    // Move a column to a new workspace inserted right below or above the current one.
+    Mod+Ctrl+Shift+Page_Down { move-column-to-new-workspace-below; }
+    Mod+Ctrl+Shift+Page_Up   { move-column-to-new-workspace-above; }
+    Mod+Ctrl+Shift+U         { move-column-to-new-workspace-below; }
+    Mod+Ctrl+Shift+I         { move-column-to-new-workspace-above; }
+
+    // Move the whole workspace up or down in the workspace list.
+    // Useful to put workspaces together to switch back and forth with one bind.
     Mod+Shift+Page_Down { move-workspace-down; }
     Mod+Shift+Page_Up   { move-workspace-up; }
     Mod+Shift+U         { move-workspace-down; }
     Mod+Shift+I         { move-workspace-up; }
+
+    // You can move a whole workspace to another monitor.
+    // Useful when you connect a new monitor and want to move some work there.
+    Super+Shift+Alt+Left  { move-workspace-to-monitor-left; }
+    Super+Shift+Alt+Down  { move-workspace-to-monitor-down; }
+    Super+Shift+Alt+Up    { move-workspace-to-monitor-up; }
+    Super+Shift+Alt+Right { move-workspace-to-monitor-right; }
+    Super+Shift+Alt+H     { move-workspace-to-monitor-left; }
+    Super+Shift+Alt+J     { move-workspace-to-monitor-down; }
+    Super+Shift+Alt+K     { move-workspace-to-monitor-up; }
+    Super+Shift+Alt+L     { move-workspace-to-monitor-right; }
 
     // You can bind mouse wheel scroll ticks using the following syntax.
     // These binds will change direction based on the natural-scroll setting.
@@ -602,13 +635,22 @@ binds {
     // Expel the bottom window from the focused column to the right.
     Mod+Period { expel-window-from-column; }
 
+    // Cycle through widths set in preset-column-widths.
     Mod+R { switch-preset-column-width; }
     // Cycling through the presets in reverse order is also possible.
-    // Mod+R { switch-preset-column-width-back; }
-    Mod+Shift+R { switch-preset-window-height; }
+    Mod+Shift+R { switch-preset-column-width-back; }
+
+    Mod+Ctrl+Shift+R { switch-preset-window-height; }
     Mod+Ctrl+R { reset-window-height; }
+
     Mod+M { maximize-column; }
     Mod+Shift+M { fullscreen-window; }
+
+    // While maximize-column leaves gaps and borders around the window,
+    // maximize-window-to-edges doesn't: the window expands to the edges of the screen.
+    // This bind corresponds to normal window maximizing,
+    // e.g. by double-clicking on the titlebar.
+    // Mod+M { maximize-window-to-edges; }
 
     // Expand the focused column to space not taken up by other fully visible columns.
     // Makes the column "fill the rest of the space".
@@ -651,9 +693,25 @@ binds {
     // Mod+Space       { switch-layout "next"; }
     // Mod+Shift+Space { switch-layout "prev"; }
 
+    // You can also use a release bind to switch the layout.
+    // This is better than using an xkb option because this release bind
+    // still lets the applications use Alt+Shift+X hotkeys.
+    // Alt+Shift {
+    //     release { switch-layout "next"; }
+    // }
+
     Print { screenshot; }
     Ctrl+Print { screenshot-screen; }
     Alt+Print { screenshot-window; }
+
+    // When starting a window screencast, you can pick a special
+    // "niri Dynamic Cast Target" stream. Then, use the following binds
+    // to change what it shows without having to restart the stream.
+    //
+    // https://niri-wm.github.io/niri/Screencasting.html#dynamic-screencast-target
+    Super+Alt+M { set-dynamic-cast-monitor; }  // Show the focused monitor.
+    Super+Alt+W { set-dynamic-cast-window; }   // Show the focused window.
+    Super+Alt+C { clear-dynamic-cast-target; } // Clear (show nothing).
 
     // Applications such as remote-desktop clients and software KVM switches may
     // request that niri stops processing the keyboard shortcuts defined here
@@ -664,6 +722,11 @@ binds {
     // The allow-inhibiting=false property can be applied to other binds as well,
     // which ensures niri always processes them, even when an inhibitor is active.
     Mod+Escape allow-inhibiting=false { toggle-keyboard-shortcuts-inhibit; }
+
+    // Shortcuts to move focus between layer-shell panels
+    // that can be focused on-demand.
+    Ctrl+Alt+Tab { focus-panel-next; }
+    Ctrl+Alt+Shift+Tab { focus-panel-previous; }
 
     // The quit action will show a confirmation dialog to avoid accidental exits.
     Mod+Shift+E { quit; }
